@@ -16,8 +16,12 @@ async def lifespan(_):
 
 
 app = FastAPI(title="SkillTwin", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
-                   allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.exception_handler(ValueError)
@@ -66,8 +70,12 @@ def add_resume(file: UploadFile):
 @app.get("/sources")
 def sources():
     with db.connect() as c:
-        rows = c.execute("SELECT id, kind, name FROM sources ORDER BY id").fetchall()
-    return [{"id": i, "kind": k, "name": n} for i, k, n in rows]
+        rows = c.execute(
+            "SELECT s.id, s.kind, s.name, COUNT(c.id)::int"
+            " FROM sources s LEFT JOIN chunks c ON c.source_id=s.id"
+            " GROUP BY s.id ORDER BY s.id"
+        ).fetchall()
+    return [{"id": i, "kind": k, "name": n, "chunks": ch} for i, k, n, ch in rows]
 
 
 @app.delete("/sources/{source_id}")

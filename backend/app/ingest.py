@@ -37,7 +37,7 @@ def github(url: str) -> tuple[str, list[dict]]:
     if not m:
         raise ValueError("Use a URL like https://github.com/owner/repo")
     name = f"{m[1]}/{m[2]}"
-    headers = {}
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "SkillTwin"}
     if token := os.getenv("GITHUB_TOKEN"):
         headers["Authorization"] = f"Bearer {token}"
     api = f"https://api.github.com/repos/{name}"
