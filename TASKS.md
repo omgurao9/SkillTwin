@@ -1,6 +1,6 @@
 # SkillTwin — Shared task board
 
-Owner: Om Gurao. This board is the coordination source of truth. Only mark a task done after its acceptance criteria are met and the relevant change is verified. All implementation tasks are currently unstarted.
+Owner: Om Gurao. This board is the coordination source of truth. Only mark a task done after its acceptance criteria are met and the relevant change is verified. A preliminary backend has been imported; full runtime verification and the frontend are pending.
 
 Statuses: TODO · IN PROGRESS · REVIEW · DONE · BLOCKED
 
@@ -32,7 +32,7 @@ Suggested leads are provisional, not claims or assignments already underway.
 
 ## Active tasks and handoffs
 
-No implementation tasks claimed yet. Start with ST-001.
+- ST-002 to ST-007: preliminary backend imported from Claude's supplied patch; REVIEW. Python compilation and two supplied unit tests executed successfully in isolation. Database, live GitHub import, real embeddings, and end-to-end matching remain unverified. Antigravity should run and validate the backend locally, fix runtime errors, and implement the frontend (ST-008).
 
 For each claim add: task ID, contributor, branch, status and planned scope. On handoff add commit/PR, verification results, blockers and next action. Keep the board current; do not overwrite active work without coordinating with Om.
 
